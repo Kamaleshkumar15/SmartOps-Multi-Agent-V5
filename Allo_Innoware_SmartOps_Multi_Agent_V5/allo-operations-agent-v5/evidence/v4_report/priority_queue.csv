@@ -1,0 +1,5 @@
+﻿cycle_id,employee,task,status,stored_status,due_at,hours_overdue,risk,proof_required,proof_invalid,acknowledged,next_alert,next_alert_at,next_alert_state
+PORTAL-B|2026-12-14,Employee C,Portal Task B,Overdue,Overdue,2026-12-14T16:30:00+05:30,0.5,HIGH,TICKET,False,False,MANAGER_REMINDER,2026-12-15T05:00:00+05:30,UPCOMING
+PORTAL-C|2026-12-14,Employee D,Portal Task C,Overdue,Overdue,2026-12-14T16:30:00+05:30,0.5,HIGH,TICKET,False,False,MANAGER_REMINDER,2026-12-15T05:00:00+05:30,UPCOMING
+DAILY|2026-12-14,Employee A,Daily Operations Update,Pending,Pending,2026-12-14T18:30:00+05:30,0,DUE_WITHIN_24H,CHECKBOX,False,False,MANAGER_ALERT,2026-12-14T19:00:00+05:30,UPCOMING
+PORTAL-A|2026-12-21,Employee B,Portal Task A,Scheduled,Scheduled,2026-12-21T16:30:00+05:30,0,UPCOMING,TICKET,False,False,EMPLOYEE_REMINDER,2026-12-21T09:00:00+05:30,UPCOMING

@@ -1,0 +1,5 @@
+Python 3.12: 106 unittest checks passed.
+Pytest unavailable in this environment; the suite is unittest-compatible and pytest-compatible. GitHub CI installs pytest.
+JavaScript syntax: PASS. Local HTTP and SQLite verification: PASS (unittest).
+Browser visual smoke test: NOT RUN. Playwright/Chromium runtime unavailable locally; ui_smoke.py provided.
+No actual Sheets, SMTP or Gemini connection performed.

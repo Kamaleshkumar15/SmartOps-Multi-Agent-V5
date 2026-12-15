@@ -1,0 +1,7 @@
+PASS | Next-action forecasting | 4 reminders forecast for 09:00 IST
+PASS | Operational performance | 100% on-time for completed history; 2 overdue
+PASS | Durable idempotence | Before=(5, 5, 5); after=(5, 5, 5)
+PASS | Private report export | HTML, JSON, and three CSV reports created
+PASS | Human-in-the-loop fault recovery | 4 recorded messages unchanged; all alerts confirmed
+PASS | Audit reconciliation | ERROR: MISSING_FLAG detected; source unchanged
+6/6 V4 scenarios passed. Synthetic data only.

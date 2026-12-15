@@ -1,0 +1,9 @@
+1 PASS | Recurring cycles | PORTAL-A|2026-12-21; PORTAL-B|2026-12-29; PORTAL-C|2027-01-13
+2 PASS | Single-point completion | Employee B | 2026-12-14T10:00:00+05:30 | OPS-501
+3 PASS | Daily checkbox | Employee A 2026-12-19T10:00:00+05:30; next Monday 2026-12-21
+4 PASS | Same-day manager digest | 2026-12-14T17:00:00+05:30 | PORTAL-B|2026-12-14,PORTAL-C|2026-12-14
+5 PASS | Manager acknowledgement | manager@example.com 2026-12-14T17:10:00+05:30 -> 2026-12-14T17:20:00+05:30
+6 PASS | Leadership escalation | Escalated: PORTAL-A|2026-12-14, PORTAL-B|2026-12-14
+7 PASS | SLA timing | Employee reminder: 09:00; Manager alert: 17:00 / 19:00; Manager nudge: +12h; Leadership escalation: +24h; Weekly digest: Mon
+8 PASS | Idempotence and crash recovery | Before=(2, 0, 5, 5); After=(2, 0, 5, 5); crash accepted 2 copies, 1 SENT ledger, no further resend
+8/8 scenarios passed; no real email sent.

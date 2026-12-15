@@ -1,0 +1,6 @@
+PASS | Uncertain send held | 1 accepted simulated message; REVIEW_REQUIRED
+PASS | Human confirmation | 1 accepted message, confirmed and flag stamped
+PASS | Approved safe retry | 4 total attempts; 1 simulated delivery
+PASS | Urgent-first dispatch | Leadership followed by employee reminder on next run
+PASS | Redacted context and preview | Aliases generated; no real email, sheet write or Gemini call
+5/5 advanced scenarios passed.

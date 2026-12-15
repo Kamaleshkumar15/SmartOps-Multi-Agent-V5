@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Allo Innoware | Operations Sandbox</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">A</span><div><strong>allo.</strong><small>INNOWARE</small></div></div>
+    <div class="nav-heading">WORKSPACE</div>
+    <nav aria-label="Sections">
+      <button class="nav active" data-page="overview">Overview</button>
+      <button class="nav" data-page="tracker">Task tracker</button>
+      <button class="nav" data-page="delivery">Email outbox</button>
+      <button class="nav" data-page="agents">Agent monitor</button>
+      <button class="nav" data-page="audit">Audit & runs</button>
+    </nav>
+    <div class="side-foot"><span class="dot"></span> Offline sandbox<br><small>Local simulation · IST</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><div class="eyebrow">Operations / Training</div><h1 id="title">Operations overview</h1></div><button id="reset" class="secondary">Reset demo</button></header>
+    <div class="notice"><strong>Simulation only</strong> <span>No Google Sheets, Gmail or Gemini connections. All data is dummy data.</span></div>
+    <section class="clock-panel" aria-label="Simulation controls">
+      <div><small>SIMULATED CLOCK · IST</small><h2 id="clock">Loading…</h2></div>
+      <div class="actions">
+        <button id="run" class="primary">Run agent</button>
+        <button class="advance" data-minutes="10">+10 min</button>
+        <button class="advance" data-minutes="60">+1 hour</button>
+        <button class="advance" data-minutes="720">+12 hours</button>
+      </div>
+      <form id="time-form"><label for="time-input">Jump to date and time (IST)</label><div class="input-group"><input id="time-input" type="datetime-local" required><button type="submit">Advance & run</button></div></form>
+    </section>
+    <div id="message" role="status" aria-live="polite"></div>
+    <section id="overview" class="page">
+      <div class="metrics" id="metrics"></div>
+      <div class="panel-grid">
+        <section class="panel"><div class="panel-head"><div><h2>Upcoming actions</h2><p>Earliest eligibility from the deterministic SLA engine</p></div></div><div id="forecast" class="task-list"></div></section>
+        <section class="panel"><div class="panel-head"><div><h2>Employee workload</h2><p>Open cycles by assigned employee</p></div></div><div id="workload"></div><div class="legend"><span><i class="pending"></i> Pending / scheduled</span><span><i class="late"></i> Overdue</span><span><i class="critical"></i> Escalated</span></div></section>
+      </div>
+      <section class="panel"><div class="panel-head"><div><h2>Team performance</h2><p>All recorded completion history</p></div></div><div class="table-scroll"><table id="employees"></table></div></section>
+    </section>
+    <section id="tracker" class="page hidden">
+      <section class="panel"><div class="panel-head"><div><h2>Task tracker</h2><p>Enter proof once, or acknowledge an alerted cycle. Saving runs the agent.</p></div><label class="filter">Show <select id="task-filter"><option value="open">Open cycles</option><option value="all">All cycles</option><option value="Completed">Completed</option></select></label></div><div id="task-cards" class="tracker-grid"></div></section>
+      <section class="panel"><h2>Priority queue</h2><div class="table-scroll"><table id="priority"></table></div></section>
+    </section>
+    <section id="delivery" class="page hidden">
+      <div class="panel-grid">
+        <section class="panel"><div class="panel-head"><div><h2>Recorded emails</h2><p>Simulated transport, never sent externally</p></div></div><div id="outbox" class="task-list"></div></section>
+        <section class="panel"><div class="panel-head"><div><h2>Delivery failure lab</h2><p>Apply a fault to alerts eligible at the current clock.</p></div></div><div class="fault-actions"><button id="lost">Simulate lost response</button><button id="reject">Simulate SMTP rejection</button></div><p class="muted">For example: reset the demo at 08:50, enter 10 minutes below, then choose a fault to simulate the 09:00 employee reminder send.</p><div class="input-group"><label for="fault-minutes">Advance by minutes with fault</label><input id="fault-minutes" type="number" min="1" max="44640" value="10"></div><p class="muted">Uncertain deliveries use manual review. Verify the recorded outbox before approving a retry.</p></section>
+      </div>
+      <section class="panel"><h2>Alert ledger</h2><div class="table-scroll"><table id="ledger"></table></div><div id="reviews" class="tracker-grid"></div></section>
+    </section>
+    <section id="agents" class="page hidden">
+      <div id="agent-metrics" class="metrics"></div>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Latest supervisor run</h2><p>Ordered Python specialist stages, actual outcomes and measured run times.</p></div><button id="export-agents">Export trace</button></div>
+        <div class="table-scroll"><table id="agent-trace"></table></div>
+      </section>
+      <section class="panel"><h2>Agent responsibilities</h2><div class="table-scroll"><table id="agent-specs"></table></div></section>
+    </section>
+    <section id="audit" class="page hidden">
+      <section class="panel"><div class="panel-head"><div><h2>Reconciliation findings</h2><p>Read-only integrity checks. No automatic repair.</p></div><button id="export">Export report JSON</button></div><div class="table-scroll"><table id="findings"></table></div></section>
+      <section class="panel"><h2>Recent runs</h2><div class="table-scroll"><table id="runs"></table></div></section>
+      <section class="panel"><h2>Latest run events</h2><pre id="events"></pre></section>
+    </section>
+    <footer>Allo Innoware Operations Agent V5 · Python supervisor · Local training environment</footer>
+  </main>
+</body>
+</html>

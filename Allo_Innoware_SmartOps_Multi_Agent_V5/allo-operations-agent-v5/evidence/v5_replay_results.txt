@@ -1,0 +1,33 @@
+{
+  "mode": "OFFLINE_SIMULATION",
+  "interval_minutes": 10,
+  "scheduled_ticks": 194,
+  "repeat_ticks": 5,
+  "result": "PASS",
+  "stage_counts": {
+    "EMPLOYEE_REMINDER": 5,
+    "MANAGER_ALERT": 1,
+    "MANAGER_REMINDER": 1,
+    "LEADERSHIP_ESCALATION": 1
+  },
+  "rows": 6,
+  "ledger_entries": 8,
+  "recorded_emails": 8,
+  "completed_cycles": 2,
+  "duplicate_check": {
+    "before": [
+      6,
+      8,
+      8,
+      2
+    ],
+    "after": [
+      6,
+      8,
+      8,
+      2
+    ]
+  },
+  "notes": "Human actions are scripted dummy inputs. No real communication, spreadsheet writes or LLM calls."
+}
+Full agent trace: evidence/V5_Agent_Replay.json

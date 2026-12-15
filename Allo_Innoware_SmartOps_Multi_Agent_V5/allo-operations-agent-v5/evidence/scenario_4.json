@@ -1,0 +1,385 @@
+{
+  "simulation": true,
+  "google_sheet_readback": null,
+  "config": [
+    {
+      "Key": "Manager_Email",
+      "Value": "manager@example.com",
+      "Description": "Fallback manager and acknowledgement identity"
+    },
+    {
+      "Key": "Leadership_Email",
+      "Value": "leadership@example.com",
+      "Description": "Leadership escalation recipient"
+    },
+    {
+      "Key": "Timezone",
+      "Value": "Asia/Kolkata",
+      "Description": "IANA timezone; use Asia/Kolkata for Allo"
+    },
+    {
+      "Key": "Working_Days",
+      "Value": "Mon-Sat",
+      "Description": "Comma-separated weekday names or inclusive range"
+    },
+    {
+      "Key": "Holidays",
+      "Value": "",
+      "Description": "Comma-separated ISO dates, e.g. 2026-12-25"
+    },
+    {
+      "Key": "Employee_Reminder_Time",
+      "Value": "09:00",
+      "Description": "Due-day reminder; also next working morning"
+    },
+    {
+      "Key": "Manager_Alert_Time",
+      "Value": "17:00",
+      "Description": "Portal alert cutoff"
+    },
+    {
+      "Key": "Daily_Task_Manager_Alert_Time",
+      "Value": "19:00",
+      "Description": "Daily task alert cutoff"
+    },
+    {
+      "Key": "Manager_Reminder_After_Hours",
+      "Value": "12",
+      "Description": "Hours after first manager alert"
+    },
+    {
+      "Key": "Leadership_Escalation_After_Hours",
+      "Value": "24",
+      "Description": "Hours after first manager alert"
+    },
+    {
+      "Key": "Weekly_Digest_Day",
+      "Value": "Mon",
+      "Description": "Weekly leadership digest of older escalations"
+    },
+    {
+      "Key": "Weekly_Digest_Enabled",
+      "Value": "Y",
+      "Description": "Enable recurring unresolved escalation digest"
+    },
+    {
+      "Key": "Ticket_Regex",
+      "Value": "^(?:[A-Z]{2,5}-\\d{3,8}|\\d+)$",
+      "Description": "Default ticket validation regex"
+    },
+    {
+      "Key": "Duplicate_Ticket_Policy",
+      "Value": "WARN",
+      "Description": "WARN completes with warning; REJECT stays open"
+    },
+    {
+      "Key": "Require_Daily_Drive_Link",
+      "Value": "N",
+      "Description": "Require an HTTPS Drive/Docs link in Remarks"
+    },
+    {
+      "Key": "Roll_Portal_Due_Date",
+      "Value": "N",
+      "Description": "Y moves portal due date to next working day; keeps nominal cadence"
+    },
+    {
+      "Key": "Email_Enabled",
+      "Value": "Y",
+      "Description": "N never sends or reserves new mail"
+    },
+    {
+      "Key": "Test_Mode",
+      "Value": "Y",
+      "Description": "Reroute all delivery to TEST_EMAIL_RECIPIENT"
+    },
+    {
+      "Key": "Test_Now_Override",
+      "Value": "2026-12-14T17:00:00+05:30",
+      "Description": "ISO aware clock for sandbox only"
+    },
+    {
+      "Key": "AI_Context_Mode",
+      "Value": "MINIMAL",
+      "Description": "MINIMAL sends task/employee labels only, REDACTED substitutes aliases before Gemini; links never sent"
+    },
+    {
+      "Key": "AI_Enabled",
+      "Value": "N",
+      "Description": "Enable Gemini wording, not decision-making"
+    },
+    {
+      "Key": "Max_Items_Per_Email",
+      "Value": "25",
+      "Description": "Maximum tasks in a digest"
+    },
+    {
+      "Key": "Lock_TTL_Minutes",
+      "Value": "8",
+      "Description": "Advisory sheet lease expiry (real wall clock)"
+    },
+    {
+      "Key": "Pending_Recovery_Minutes",
+      "Value": "15",
+      "Description": "Age before one labelled uncertain resend"
+    },
+    {
+      "Key": "Max_Send_Attempts",
+      "Value": "3",
+      "Description": "Maximum SMTP attempts per reservation (plus at most one labelled recovery if budget remains)"
+    },
+    {
+      "Key": "Recovery_Policy",
+      "Value": "RETRY_ONCE",
+      "Description": "RETRY_ONCE retains assignment behavior; MANUAL_REVIEW holds uncertain deliveries"
+    },
+    {
+      "Key": "Manual_Review_Enabled",
+      "Value": "N",
+      "Description": "Owner must enable before approved Delivery_Review commands are processed"
+    },
+    {
+      "Key": "Max_Delivery_Attempts_Per_Run",
+      "Value": "6",
+      "Description": "Caps SMTP attempts including retries and reviewed attempts; highest stages first"
+    },
+    {
+      "Key": "Allowed_Recipient_Domains",
+      "Value": "",
+      "Description": "Optional comma-separated exact production email domains"
+    },
+    {
+      "Key": "Run_Time_Budget_Seconds",
+      "Value": "240",
+      "Description": "Soft per-run dispatch deadline; in-flight network calls may exceed it"
+    },
+    {
+      "Key": "Health_Heartbeat_Minutes",
+      "Value": "30",
+      "Description": "Dashboard marks stale after last run older than this threshold"
+    },
+    {
+      "Key": "Gemini_Model",
+      "Value": "gemini-2.5-flash",
+      "Description": "Gemini REST model name"
+    },
+    {
+      "Key": "Gemini_Timeout_Seconds",
+      "Value": "10",
+      "Description": "Maximum per-request connect/read timeout; constrained to 10"
+    }
+  ],
+  "tracker": [
+    {
+      "Cycle_ID": "PORTAL-B|2026-12-14",
+      "Task_ID": "PORTAL-B",
+      "Task_Name": "Portal Task B",
+      "Employee": "Employee C",
+      "Cycle_Due_Date": "2026-12-14",
+      "Due_Time": "16:30",
+      "Status": "Overdue",
+      "Proof_Required": "TICKET",
+      "Days_Overdue": 0,
+      "Ticket_ID_or_Link": "",
+      "Done": false,
+      "Remarks": "",
+      "Completed_By": "",
+      "Completed_At": "",
+      "Proof_Valid": "",
+      "Validation_Message": "",
+      "Employee_Reminder_Sent_At": "2026-12-14T09:00:00+05:30",
+      "Manager_Alert_Sent_At": "2026-12-14T17:00:00+05:30",
+      "Manager_Reminder_Sent_At": "",
+      "Leadership_Escalated_At": "",
+      "Manager_Acknowledged": false,
+      "Manager_Note": "",
+      "Acknowledged_By": "",
+      "Acknowledged_At": "",
+      "Cadence_Date": "2026-12-14",
+      "Days_Late": "",
+      "Completion_Proof_Snapshot": "",
+      "Completion_Delay_Hours": "",
+      "On_Time": ""
+    },
+    {
+      "Cycle_ID": "PORTAL-C|2026-12-14",
+      "Task_ID": "PORTAL-C",
+      "Task_Name": "Portal Task C",
+      "Employee": "Employee D",
+      "Cycle_Due_Date": "2026-12-14",
+      "Due_Time": "16:30",
+      "Status": "Overdue",
+      "Proof_Required": "TICKET",
+      "Days_Overdue": 0,
+      "Ticket_ID_or_Link": "",
+      "Done": false,
+      "Remarks": "",
+      "Completed_By": "",
+      "Completed_At": "",
+      "Proof_Valid": "",
+      "Validation_Message": "",
+      "Employee_Reminder_Sent_At": "2026-12-14T09:00:00+05:30",
+      "Manager_Alert_Sent_At": "2026-12-14T17:00:00+05:30",
+      "Manager_Reminder_Sent_At": "",
+      "Leadership_Escalated_At": "",
+      "Manager_Acknowledged": false,
+      "Manager_Note": "",
+      "Acknowledged_By": "",
+      "Acknowledged_At": "",
+      "Cadence_Date": "2026-12-14",
+      "Days_Late": "",
+      "Completion_Proof_Snapshot": "",
+      "Completion_Delay_Hours": "",
+      "On_Time": ""
+    }
+  ],
+  "alerts": [
+    {
+      "Alert_ID": "749e8e8cb03c5d02bc0860ba0197a901",
+      "Timestamp": "2026-12-14T09:00:00+05:30",
+      "Alert_Type": "EMPLOYEE_REMINDER",
+      "Dedup_Key": "EMPLOYEE_REMINDER|employeec@example.com|PORTAL-B|2026-12-14|2026-12-14",
+      "Cycle_IDs": "PORTAL-B|2026-12-14",
+      "Recipient": "employeec@example.com",
+      "Subject": "[TEST] Allo Innoware | Tasks due today",
+      "Generated_By": "TEMPLATE",
+      "Send_Status": "SENT",
+      "Error": "",
+      "Actual_Recipient": "demo-inbox@example.com",
+      "Body_Text": "Hello,\n\nPlease review the 1 item(s): Employee C — Portal Task B. Take the indicated action in the tracker.\n\nVerified task details:\nEnter the ticket ID or tick Done in the linked tracker row.\nEmployee C | Portal Task B | PORTAL-B|2026-12-14 | 2026-12-14 16:30 IST | Pending | 0h overdue | https://example.invalid/allo-sandbox#gid=123&range=A2\nSandbox delivery only.",
+      "Body_HTML": "<html><body><p>Hello,<br><br>Please review the 1 item(s): Employee C — Portal Task B. Take the indicated action in the tracker.</p><p>Enter the ticket ID or tick Done in the linked tracker row.</p><table border='1' cellpadding='6'><thead><tr><th>Employee</th><th>Task</th><th>Cycle</th><th>Due IST</th><th>Status</th><th>Hours overdue</th><th>Action</th></tr></thead><tbody><tr><td>Employee C</td><td>Portal Task B</td><td>PORTAL-B|2026-12-14</td><td>2026-12-14 16:30</td><td>Pending</td><td>0</td><td><a href=\"https://example.invalid/allo-sandbox#gid=123&amp;range=A2\">Open row</a></td></tr></tbody></table></body></html>",
+      "Attempts": 1,
+      "Last_Attempt_At": "2026-12-14T09:00:00+05:30",
+      "Recovery_Count": 0,
+      "Sent_At": "2026-12-14T09:00:00+05:30",
+      "Date_Bucket": "2026-12-14",
+      "Test_Mode": "True",
+      "Delivered_Cycle_IDs": "PORTAL-B|2026-12-14",
+      "Transport": "SIMULATED",
+      "Failure_Class": "",
+      "Manual_Retry_Used": false,
+      "Resolution_Note": "",
+      "Resolved_At": "",
+      "Last_Review_ID": ""
+    },
+    {
+      "Alert_ID": "f35123e5202d250736c03f51a77ee5ea",
+      "Timestamp": "2026-12-14T09:00:00+05:30",
+      "Alert_Type": "EMPLOYEE_REMINDER",
+      "Dedup_Key": "EMPLOYEE_REMINDER|employeed@example.com|PORTAL-C|2026-12-14|2026-12-14",
+      "Cycle_IDs": "PORTAL-C|2026-12-14",
+      "Recipient": "employeed@example.com",
+      "Subject": "[TEST] Allo Innoware | Tasks due today",
+      "Generated_By": "TEMPLATE",
+      "Send_Status": "SENT",
+      "Error": "",
+      "Actual_Recipient": "demo-inbox@example.com",
+      "Body_Text": "Hello,\n\nPlease review the 1 item(s): Employee D — Portal Task C. Take the indicated action in the tracker.\n\nVerified task details:\nEnter the ticket ID or tick Done in the linked tracker row.\nEmployee D | Portal Task C | PORTAL-C|2026-12-14 | 2026-12-14 16:30 IST | Pending | 0h overdue | https://example.invalid/allo-sandbox#gid=123&range=A3\nSandbox delivery only.",
+      "Body_HTML": "<html><body><p>Hello,<br><br>Please review the 1 item(s): Employee D — Portal Task C. Take the indicated action in the tracker.</p><p>Enter the ticket ID or tick Done in the linked tracker row.</p><table border='1' cellpadding='6'><thead><tr><th>Employee</th><th>Task</th><th>Cycle</th><th>Due IST</th><th>Status</th><th>Hours overdue</th><th>Action</th></tr></thead><tbody><tr><td>Employee D</td><td>Portal Task C</td><td>PORTAL-C|2026-12-14</td><td>2026-12-14 16:30</td><td>Pending</td><td>0</td><td><a href=\"https://example.invalid/allo-sandbox#gid=123&amp;range=A3\">Open row</a></td></tr></tbody></table></body></html>",
+      "Attempts": 1,
+      "Last_Attempt_At": "2026-12-14T09:00:00+05:30",
+      "Recovery_Count": 0,
+      "Sent_At": "2026-12-14T09:00:00+05:30",
+      "Date_Bucket": "2026-12-14",
+      "Test_Mode": "True",
+      "Delivered_Cycle_IDs": "PORTAL-C|2026-12-14",
+      "Transport": "SIMULATED",
+      "Failure_Class": "",
+      "Manual_Retry_Used": false,
+      "Resolution_Note": "",
+      "Resolved_At": "",
+      "Last_Review_ID": ""
+    },
+    {
+      "Alert_ID": "846b28346b09d6e3a79af22e3d3f1489",
+      "Timestamp": "2026-12-14T17:00:00+05:30",
+      "Alert_Type": "MANAGER_ALERT",
+      "Dedup_Key": "MANAGER_ALERT|manager@example.com|PORTAL-B|2026-12-14,PORTAL-C|2026-12-14|2026-12-14",
+      "Cycle_IDs": "PORTAL-B|2026-12-14,PORTAL-C|2026-12-14",
+      "Recipient": "manager@example.com",
+      "Subject": "[TEST] Allo Innoware | Overdue task report",
+      "Generated_By": "TEMPLATE",
+      "Send_Status": "SENT",
+      "Error": "",
+      "Actual_Recipient": "demo-inbox@example.com",
+      "Body_Text": "Hello,\n\nPlease review the 2 item(s): Employee C — Portal Task B, Employee D — Portal Task C. Take the indicated action in the tracker.\n\nVerified task details:\nReview each linked row and tick Manager_Acknowledged; add Manager_Note if useful.\nEmployee C | Portal Task B | PORTAL-B|2026-12-14 | 2026-12-14 16:30 IST | Overdue | 0.5h overdue | https://example.invalid/allo-sandbox#gid=123&range=A2\nEmployee D | Portal Task C | PORTAL-C|2026-12-14 | 2026-12-14 16:30 IST | Overdue | 0.5h overdue | https://example.invalid/allo-sandbox#gid=123&range=A3\nSandbox delivery only.",
+      "Body_HTML": "<html><body><p>Hello,<br><br>Please review the 2 item(s): Employee C — Portal Task B, Employee D — Portal Task C. Take the indicated action in the tracker.</p><p>Review each linked row and tick Manager_Acknowledged; add Manager_Note if useful.</p><table border='1' cellpadding='6'><thead><tr><th>Employee</th><th>Task</th><th>Cycle</th><th>Due IST</th><th>Status</th><th>Hours overdue</th><th>Action</th></tr></thead><tbody><tr><td>Employee C</td><td>Portal Task B</td><td>PORTAL-B|2026-12-14</td><td>2026-12-14 16:30</td><td>Overdue</td><td>0.5</td><td><a href=\"https://example.invalid/allo-sandbox#gid=123&amp;range=A2\">Open row</a></td></tr><tr><td>Employee D</td><td>Portal Task C</td><td>PORTAL-C|2026-12-14</td><td>2026-12-14 16:30</td><td>Overdue</td><td>0.5</td><td><a href=\"https://example.invalid/allo-sandbox#gid=123&amp;range=A3\">Open row</a></td></tr></tbody></table></body></html>",
+      "Attempts": 1,
+      "Last_Attempt_At": "2026-12-14T17:00:00+05:30",
+      "Recovery_Count": 0,
+      "Sent_At": "2026-12-14T17:00:00+05:30",
+      "Date_Bucket": "2026-12-14",
+      "Test_Mode": "True",
+      "Delivered_Cycle_IDs": "PORTAL-B|2026-12-14,PORTAL-C|2026-12-14",
+      "Transport": "SIMULATED",
+      "Failure_Class": "",
+      "Manual_Retry_Used": false,
+      "Resolution_Note": "",
+      "Resolved_At": "",
+      "Last_Review_ID": ""
+    }
+  ],
+  "runs": [
+    {
+      "Run_ID": "c1bf65440d9e481d92ffe362737ed30a",
+      "Started": "2026-12-15T12:37:00+05:30",
+      "Finished": "2026-12-15T12:37:00+05:30",
+      "Cycles_Created": 2,
+      "Completions_Processed": 0,
+      "Emails_Sent": 2,
+      "Errors": "",
+      "Events": "AGENT_TRACE=[{\"agent\":\"integrity\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"tasks\":2,\"warnings\":0,\"info\":0},\"duration_ms\":0.035},{\"agent\":\"recurrence\",\"phase\":\"before_proof\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"created\":2,\"skipped_period_groups\":0},\"duration_ms\":0.051},{\"agent\":\"acknowledgement\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"acknowledged\":0},\"duration_ms\":0.003},{\"agent\":\"completion\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"completed\":0,\"invalid_proofs\":0},\"duration_ms\":0.004},{\"agent\":\"recurrence\",\"phase\":\"after_proof\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"created\":0,\"skipped_period_groups\":0},\"duration_ms\":0.011},{\"agent\":\"pending_monitor\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"updated\":0,\"pending\":2,\"overdue\":0,\"scheduled\":0,\"escalated\":0},\"duration_ms\":0.019},{\"agent\":\"delivery_review\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"reviews_applied\":0},\"duration_ms\":0.002},{\"agent\":\"sla_planner\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"digests\":2,\"cycle_memberships\":2,\"employee_reminders\":2,\"manager_alerts\":0,\"manager_reminders\":0,\"leadership_escalations\":0,\"weekly_digests\":0},\"duration_ms\":0.042},{\"agent\":\"delivery\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"sent\":2,\"attempts\":2,\"deferred\":0,\"errors\":0,\"ai_worded\":0,\"template_worded\":2,\"employee_reminder_template\":2},\"duration_ms\":1.497},{\"agent\":\"communication\",\"phase\":\"inside_delivery\",\"mode\":\"GEMINI_OR_TEMPLATE\",\"state\":\"OK\",\"metrics\":{\"ai_worded\":0,\"template_worded\":2,\"employee_reminder_template\":2},\"duration_ms\":null},{\"agent\":\"reporting\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"scheduled\":0,\"pending\":2,\"overdue\":0,\"escalated\":0,\"completed\":0,\"manager_unacknowledged\":0,\"delivery_review_required\":0,\"delivery_failed\":0,\"delivery_waiting\":0},\"duration_ms\":0.011}] | Created PORTAL-B|2026-12-14 | Created PORTAL-C|2026-12-14 | Sent EMPLOYEE_REMINDER 749e8e8cb03c5d02bc0860ba0197a901 (1 cycles) | Sent EMPLOYEE_REMINDER f35123e5202d250736c03f51a77ee5ea (1 cycles)",
+      "Skipped_Periods": "",
+      "Outcome": "OK",
+      "Duration_Ms": 2,
+      "Delivery_Attempts": 2,
+      "Deferred_Digests": 0,
+      "Reviews_Applied": 0,
+      "Review_Required": 0,
+      "AI_Generated": 0,
+      "Template_Generated": 2
+    },
+    {
+      "Run_ID": "4bbc653fd2db46669927d4f64a260b94",
+      "Started": "2026-12-15T12:37:00+05:30",
+      "Finished": "2026-12-15T12:37:00+05:30",
+      "Cycles_Created": 0,
+      "Completions_Processed": 0,
+      "Emails_Sent": 1,
+      "Errors": "",
+      "Events": "AGENT_TRACE=[{\"agent\":\"integrity\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"tasks\":2,\"warnings\":0,\"info\":0},\"duration_ms\":0.135},{\"agent\":\"recurrence\",\"phase\":\"before_proof\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"created\":0,\"skipped_period_groups\":0},\"duration_ms\":0.013},{\"agent\":\"acknowledgement\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"acknowledged\":0},\"duration_ms\":0.003},{\"agent\":\"completion\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"completed\":0,\"invalid_proofs\":0},\"duration_ms\":0.004},{\"agent\":\"recurrence\",\"phase\":\"after_proof\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"created\":0,\"skipped_period_groups\":0},\"duration_ms\":0.009},{\"agent\":\"pending_monitor\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"updated\":2,\"pending\":0,\"overdue\":2,\"scheduled\":0,\"escalated\":0},\"duration_ms\":0.026},{\"agent\":\"delivery_review\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"reviews_applied\":0},\"duration_ms\":0.002},{\"agent\":\"sla_planner\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"digests\":1,\"cycle_memberships\":2,\"employee_reminders\":0,\"manager_alerts\":1,\"manager_reminders\":0,\"leadership_escalations\":0,\"weekly_digests\":0},\"duration_ms\":0.048},{\"agent\":\"delivery\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"sent\":1,\"attempts\":1,\"deferred\":0,\"errors\":0,\"ai_worded\":0,\"template_worded\":1,\"manager_alert_template\":1},\"duration_ms\":1.144},{\"agent\":\"communication\",\"phase\":\"inside_delivery\",\"mode\":\"GEMINI_OR_TEMPLATE\",\"state\":\"OK\",\"metrics\":{\"ai_worded\":0,\"template_worded\":1,\"manager_alert_template\":1},\"duration_ms\":null},{\"agent\":\"reporting\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"scheduled\":0,\"pending\":0,\"overdue\":2,\"escalated\":0,\"completed\":0,\"manager_unacknowledged\":2,\"delivery_review_required\":0,\"delivery_failed\":0,\"delivery_waiting\":0},\"duration_ms\":0.053}] | Updated PORTAL-B|2026-12-14: {'Status': 'Overdue'} | Updated PORTAL-C|2026-12-14: {'Status': 'Overdue'} | State change PORTAL-B|2026-12-14: Status | State change PORTAL-C|2026-12-14: Status | Sent MANAGER_ALERT 846b28346b09d6e3a79af22e3d3f1489 (2 cycles)",
+      "Skipped_Periods": "",
+      "Outcome": "OK",
+      "Duration_Ms": 2,
+      "Delivery_Attempts": 1,
+      "Deferred_Digests": 0,
+      "Reviews_Applied": 0,
+      "Review_Required": 0,
+      "AI_Generated": 0,
+      "Template_Generated": 1
+    }
+  ],
+  "outbox": [
+    {
+      "recipient": "demo-inbox@example.com",
+      "subject": "[TEST] Allo Innoware | Tasks due today",
+      "body": "Hello,\n\nPlease review the 1 item(s): Employee C — Portal Task B. Take the indicated action in the tracker.\n\nVerified task details:\nEnter the ticket ID or tick Done in the linked tracker row.\nEmployee C | Portal Task B | PORTAL-B|2026-12-14 | 2026-12-14 16:30 IST | Pending | 0h overdue | https://example.invalid/allo-sandbox#gid=123&range=A2\nSandbox delivery only.",
+      "alert_id": "749e8e8cb03c5d02bc0860ba0197a901",
+      "body_html": "<html><body><p>Hello,<br><br>Please review the 1 item(s): Employee C — Portal Task B. Take the indicated action in the tracker.</p><p>Enter the ticket ID or tick Done in the linked tracker row.</p><table border='1' cellpadding='6'><thead><tr><th>Employee</th><th>Task</th><th>Cycle</th><th>Due IST</th><th>Status</th><th>Hours overdue</th><th>Action</th></tr></thead><tbody><tr><td>Employee C</td><td>Portal Task B</td><td>PORTAL-B|2026-12-14</td><td>2026-12-14 16:30</td><td>Pending</td><td>0</td><td><a href=\"https://example.invalid/allo-sandbox#gid=123&amp;range=A2\">Open row</a></td></tr></tbody></table></body></html>"
+    },
+    {
+      "recipient": "demo-inbox@example.com",
+      "subject": "[TEST] Allo Innoware | Tasks due today",
+      "body": "Hello,\n\nPlease review the 1 item(s): Employee D — Portal Task C. Take the indicated action in the tracker.\n\nVerified task details:\nEnter the ticket ID or tick Done in the linked tracker row.\nEmployee D | Portal Task C | PORTAL-C|2026-12-14 | 2026-12-14 16:30 IST | Pending | 0h overdue | https://example.invalid/allo-sandbox#gid=123&range=A3\nSandbox delivery only.",
+      "alert_id": "f35123e5202d250736c03f51a77ee5ea",
+      "body_html": "<html><body><p>Hello,<br><br>Please review the 1 item(s): Employee D — Portal Task C. Take the indicated action in the tracker.</p><p>Enter the ticket ID or tick Done in the linked tracker row.</p><table border='1' cellpadding='6'><thead><tr><th>Employee</th><th>Task</th><th>Cycle</th><th>Due IST</th><th>Status</th><th>Hours overdue</th><th>Action</th></tr></thead><tbody><tr><td>Employee D</td><td>Portal Task C</td><td>PORTAL-C|2026-12-14</td><td>2026-12-14 16:30</td><td>Pending</td><td>0</td><td><a href=\"https://example.invalid/allo-sandbox#gid=123&amp;range=A3\">Open row</a></td></tr></tbody></table></body></html>"
+    },
+    {
+      "recipient": "demo-inbox@example.com",
+      "subject": "[TEST] Allo Innoware | Overdue task report",
+      "body": "Hello,\n\nPlease review the 2 item(s): Employee C — Portal Task B, Employee D — Portal Task C. Take the indicated action in the tracker.\n\nVerified task details:\nReview each linked row and tick Manager_Acknowledged; add Manager_Note if useful.\nEmployee C | Portal Task B | PORTAL-B|2026-12-14 | 2026-12-14 16:30 IST | Overdue | 0.5h overdue | https://example.invalid/allo-sandbox#gid=123&range=A2\nEmployee D | Portal Task C | PORTAL-C|2026-12-14 | 2026-12-14 16:30 IST | Overdue | 0.5h overdue | https://example.invalid/allo-sandbox#gid=123&range=A3\nSandbox delivery only.",
+      "alert_id": "846b28346b09d6e3a79af22e3d3f1489",
+      "body_html": "<html><body><p>Hello,<br><br>Please review the 2 item(s): Employee C — Portal Task B, Employee D — Portal Task C. Take the indicated action in the tracker.</p><p>Review each linked row and tick Manager_Acknowledged; add Manager_Note if useful.</p><table border='1' cellpadding='6'><thead><tr><th>Employee</th><th>Task</th><th>Cycle</th><th>Due IST</th><th>Status</th><th>Hours overdue</th><th>Action</th></tr></thead><tbody><tr><td>Employee C</td><td>Portal Task B</td><td>PORTAL-B|2026-12-14</td><td>2026-12-14 16:30</td><td>Overdue</td><td>0.5</td><td><a href=\"https://example.invalid/allo-sandbox#gid=123&amp;range=A2\">Open row</a></td></tr><tr><td>Employee D</td><td>Portal Task C</td><td>PORTAL-C|2026-12-14</td><td>2026-12-14 16:30</td><td>Overdue</td><td>0.5</td><td><a href=\"https://example.invalid/allo-sandbox#gid=123&amp;range=A3\">Open row</a></td></tr></tbody></table></body></html>"
+    }
+  ],
+  "crash": null
+}

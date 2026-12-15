@@ -1,0 +1,37 @@
+name: Allo code quality and offline simulation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q .
+      - run: node --check dashboard/app.js
+      - run: python -m unittest discover -v
+      - run: python -m pytest -q --junitxml=evidence/pytest-junit.xml
+      - run: python demo.py --all
+      - run: python advanced_demo.py
+      - run: python v4_demo.py
+      - run: python automation.py --demo --output evidence/V5_Agent_Replay.json
+      - run: python reporting.py --offline --output evidence/v4_report
+      - run: python doctor.py --offline --output evidence/readiness_offline.json
+      - run: pip install 'playwright>=1.49,<2'
+      - run: python -m playwright install --with-deps chromium
+      - run: python ui_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-test-evidence
+          path: evidence/
+          if-no-files-found: ignore

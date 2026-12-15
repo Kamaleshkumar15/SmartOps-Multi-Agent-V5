@@ -1,0 +1,33 @@
+{
+  "mode": "OFFLINE",
+  "as_of": "2026-12-15T12:37:00+05:30",
+  "health": "NOT_RUN",
+  "last_finished": null,
+  "heartbeat_age_minutes": null,
+  "last_outcome": null,
+  "tasks": {},
+  "delivery_states": {},
+  "delivery_backlog": 0,
+  "needs_review": 0,
+  "invalid_proof": 0,
+  "test_mode": true,
+  "email_enabled": false,
+  "awaiting_review_commands": 0,
+  "reconciliation_counts": {},
+  "issues": [
+    {
+      "level": "INFO",
+      "code": "EMAIL_OFF",
+      "message": "Email delivery intentionally disabled."
+    }
+  ],
+  "ready": true,
+  "runtime_dependencies": {
+    "gspread": false,
+    "requests": false,
+    "dotenv": true,
+    "tenacity": false,
+    "pytest": false
+  },
+  "note": "Offline readiness checks only. Missing runtime dependencies or credentials require setup before live operation."
+}

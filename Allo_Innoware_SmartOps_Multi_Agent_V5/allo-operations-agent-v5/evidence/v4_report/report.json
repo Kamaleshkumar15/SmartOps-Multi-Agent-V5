@@ -1,0 +1,158 @@
+{
+  "as_of": "2026-12-14T17:00:00+05:30",
+  "test_mode": true,
+  "email_enabled": true,
+  "working_day": true,
+  "summary": {
+    "open": 4,
+    "pending": 1,
+    "overdue": 2,
+    "escalated": 0,
+    "scheduled": 1,
+    "completed": 1,
+    "on_time": 1,
+    "on_time_pct": 100.0,
+    "avg_completion_delay_hours": 0.0,
+    "unacknowledged": 2,
+    "invalid_proof": 0,
+    "delivery_backlog": 0,
+    "delivery_attention": 0,
+    "sent_digests": 5
+  },
+  "employees": [
+    {
+      "employee": "Employee A",
+      "open": 1,
+      "pending": 1,
+      "overdue": 0,
+      "escalated": 0,
+      "scheduled": 0,
+      "completed": 0,
+      "on_time": 0,
+      "on_time_pct": null,
+      "unacknowledged": 0,
+      "invalid_proof": 0,
+      "critical": 0
+    },
+    {
+      "employee": "Employee B",
+      "open": 1,
+      "pending": 0,
+      "overdue": 0,
+      "escalated": 0,
+      "scheduled": 1,
+      "completed": 1,
+      "on_time": 1,
+      "on_time_pct": 100.0,
+      "unacknowledged": 0,
+      "invalid_proof": 0,
+      "critical": 0
+    },
+    {
+      "employee": "Employee C",
+      "open": 1,
+      "pending": 0,
+      "overdue": 1,
+      "escalated": 0,
+      "scheduled": 0,
+      "completed": 0,
+      "on_time": 0,
+      "on_time_pct": null,
+      "unacknowledged": 1,
+      "invalid_proof": 0,
+      "critical": 0
+    },
+    {
+      "employee": "Employee D",
+      "open": 1,
+      "pending": 0,
+      "overdue": 1,
+      "escalated": 0,
+      "scheduled": 0,
+      "completed": 0,
+      "on_time": 0,
+      "on_time_pct": null,
+      "unacknowledged": 1,
+      "invalid_proof": 0,
+      "critical": 0
+    }
+  ],
+  "open_cycles": [
+    {
+      "cycle_id": "PORTAL-B|2026-12-14",
+      "task": "Portal Task B",
+      "employee": "Employee C",
+      "stored_status": "Overdue",
+      "status": "Overdue",
+      "due_at": "2026-12-14T16:30:00+05:30",
+      "hours_overdue": 0.5,
+      "risk": "HIGH",
+      "proof_required": "TICKET",
+      "proof_invalid": false,
+      "acknowledged": false,
+      "next_alert": {
+        "kind": "MANAGER_REMINDER",
+        "at": "2026-12-15T05:00:00+05:30",
+        "state": "UPCOMING"
+      }
+    },
+    {
+      "cycle_id": "PORTAL-C|2026-12-14",
+      "task": "Portal Task C",
+      "employee": "Employee D",
+      "stored_status": "Overdue",
+      "status": "Overdue",
+      "due_at": "2026-12-14T16:30:00+05:30",
+      "hours_overdue": 0.5,
+      "risk": "HIGH",
+      "proof_required": "TICKET",
+      "proof_invalid": false,
+      "acknowledged": false,
+      "next_alert": {
+        "kind": "MANAGER_REMINDER",
+        "at": "2026-12-15T05:00:00+05:30",
+        "state": "UPCOMING"
+      }
+    },
+    {
+      "cycle_id": "DAILY|2026-12-14",
+      "task": "Daily Operations Update",
+      "employee": "Employee A",
+      "stored_status": "Pending",
+      "status": "Pending",
+      "due_at": "2026-12-14T18:30:00+05:30",
+      "hours_overdue": 0,
+      "risk": "DUE_WITHIN_24H",
+      "proof_required": "CHECKBOX",
+      "proof_invalid": false,
+      "acknowledged": false,
+      "next_alert": {
+        "kind": "MANAGER_ALERT",
+        "at": "2026-12-14T19:00:00+05:30",
+        "state": "UPCOMING"
+      }
+    },
+    {
+      "cycle_id": "PORTAL-A|2026-12-21",
+      "task": "Portal Task A",
+      "employee": "Employee B",
+      "stored_status": "Scheduled",
+      "status": "Scheduled",
+      "due_at": "2026-12-21T16:30:00+05:30",
+      "hours_overdue": 0,
+      "risk": "UPCOMING",
+      "proof_required": "TICKET",
+      "proof_invalid": false,
+      "acknowledged": false,
+      "next_alert": {
+        "kind": "EMPLOYEE_REMINDER",
+        "at": "2026-12-21T09:00:00+05:30",
+        "state": "UPCOMING"
+      }
+    }
+  ],
+  "delivery_states": {
+    "SENT": 5
+  },
+  "findings": []
+}

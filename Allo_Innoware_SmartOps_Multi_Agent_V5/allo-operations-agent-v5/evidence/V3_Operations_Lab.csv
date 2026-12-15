@@ -1,0 +1,6 @@
+﻿Scenario,Expected,Actual,Result
+Uncertain send held,No automatic retry,1 accepted simulated message; REVIEW_REQUIRED,PASS
+Human confirmation,SENT without new send,"1 accepted message, confirmed and flag stamped",PASS
+Approved safe retry,Exactly one manual attempt after 3 rejections,4 total attempts; 1 simulated delivery,PASS
+Urgent-first dispatch,Escalate before lower-priority reminder; defer within budget,Leadership followed by employee reminder on next run,PASS
+Redacted context and preview,No identifiers/links to Gemini; preview does not mutate,"Aliases generated; no real email, sheet write or Gemini call",PASS

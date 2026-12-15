@@ -1,0 +1,40 @@
+name: Allo recurring task agent
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: allo-google-sheet-single-writer
+  cancel-in-progress: false
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      SPREADSHEET_ID: ${{ secrets.SPREADSHEET_ID }}
+      GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TEST_EMAIL_RECIPIENT: ${{ secrets.TEST_EMAIL_RECIPIENT }}
+      ALLOW_LIVE_EMAIL: ${{ vars.ALLOW_LIVE_EMAIL || 'N' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python doctor.py --live --output readiness.json
+      - run: python automation.py --live --once --output agent-trace.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: readiness-and-agent-trace
+          path: |
+            readiness.json
+            agent-trace.json
+          if-no-files-found: ignore

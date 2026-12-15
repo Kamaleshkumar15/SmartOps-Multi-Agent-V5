@@ -1,0 +1,7 @@
+﻿Scenario,Expected,Actual,Result
+Next-action forecasting,Four due-day reminders forecast,4 reminders forecast for 09:00 IST,PASS
+Operational performance,1 completed on time; 2 late portal cycles,100% on-time for completed history; 2 overdue,PASS
+Durable idempotence,Reopen SQLite and run three times without duplicate cycles or messages,"Before=(5, 5, 5); after=(5, 5, 5)",PASS
+Private report export,Five files; no recipient address/proof fields,"HTML, JSON, and three CSV reports created",PASS
+Human-in-the-loop fault recovery,"Lost acceptance response reconciled, no resend",4 recorded messages unchanged; all alerts confirmed,PASS
+Audit reconciliation,Detect missing confirmed flag; no writes,ERROR: MISSING_FLAG detected; source unchanged,PASS

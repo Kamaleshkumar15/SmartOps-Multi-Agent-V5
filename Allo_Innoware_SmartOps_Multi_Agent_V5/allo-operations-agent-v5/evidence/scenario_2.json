@@ -1,0 +1,278 @@
+{
+  "simulation": true,
+  "google_sheet_readback": null,
+  "config": [
+    {
+      "Key": "Manager_Email",
+      "Value": "manager@example.com",
+      "Description": "Fallback manager and acknowledgement identity"
+    },
+    {
+      "Key": "Leadership_Email",
+      "Value": "leadership@example.com",
+      "Description": "Leadership escalation recipient"
+    },
+    {
+      "Key": "Timezone",
+      "Value": "Asia/Kolkata",
+      "Description": "IANA timezone; use Asia/Kolkata for Allo"
+    },
+    {
+      "Key": "Working_Days",
+      "Value": "Mon-Sat",
+      "Description": "Comma-separated weekday names or inclusive range"
+    },
+    {
+      "Key": "Holidays",
+      "Value": "",
+      "Description": "Comma-separated ISO dates, e.g. 2026-12-25"
+    },
+    {
+      "Key": "Employee_Reminder_Time",
+      "Value": "09:00",
+      "Description": "Due-day reminder; also next working morning"
+    },
+    {
+      "Key": "Manager_Alert_Time",
+      "Value": "17:00",
+      "Description": "Portal alert cutoff"
+    },
+    {
+      "Key": "Daily_Task_Manager_Alert_Time",
+      "Value": "19:00",
+      "Description": "Daily task alert cutoff"
+    },
+    {
+      "Key": "Manager_Reminder_After_Hours",
+      "Value": "12",
+      "Description": "Hours after first manager alert"
+    },
+    {
+      "Key": "Leadership_Escalation_After_Hours",
+      "Value": "24",
+      "Description": "Hours after first manager alert"
+    },
+    {
+      "Key": "Weekly_Digest_Day",
+      "Value": "Mon",
+      "Description": "Weekly leadership digest of older escalations"
+    },
+    {
+      "Key": "Weekly_Digest_Enabled",
+      "Value": "Y",
+      "Description": "Enable recurring unresolved escalation digest"
+    },
+    {
+      "Key": "Ticket_Regex",
+      "Value": "^(?:[A-Z]{2,5}-\\d{3,8}|\\d+)$",
+      "Description": "Default ticket validation regex"
+    },
+    {
+      "Key": "Duplicate_Ticket_Policy",
+      "Value": "WARN",
+      "Description": "WARN completes with warning; REJECT stays open"
+    },
+    {
+      "Key": "Require_Daily_Drive_Link",
+      "Value": "N",
+      "Description": "Require an HTTPS Drive/Docs link in Remarks"
+    },
+    {
+      "Key": "Roll_Portal_Due_Date",
+      "Value": "N",
+      "Description": "Y moves portal due date to next working day; keeps nominal cadence"
+    },
+    {
+      "Key": "Email_Enabled",
+      "Value": "N",
+      "Description": "N never sends or reserves new mail"
+    },
+    {
+      "Key": "Test_Mode",
+      "Value": "Y",
+      "Description": "Reroute all delivery to TEST_EMAIL_RECIPIENT"
+    },
+    {
+      "Key": "Test_Now_Override",
+      "Value": "2026-12-14T10:00:00+05:30",
+      "Description": "ISO aware clock for sandbox only"
+    },
+    {
+      "Key": "AI_Context_Mode",
+      "Value": "MINIMAL",
+      "Description": "MINIMAL sends task/employee labels only, REDACTED substitutes aliases before Gemini; links never sent"
+    },
+    {
+      "Key": "AI_Enabled",
+      "Value": "N",
+      "Description": "Enable Gemini wording, not decision-making"
+    },
+    {
+      "Key": "Max_Items_Per_Email",
+      "Value": "25",
+      "Description": "Maximum tasks in a digest"
+    },
+    {
+      "Key": "Lock_TTL_Minutes",
+      "Value": "8",
+      "Description": "Advisory sheet lease expiry (real wall clock)"
+    },
+    {
+      "Key": "Pending_Recovery_Minutes",
+      "Value": "15",
+      "Description": "Age before one labelled uncertain resend"
+    },
+    {
+      "Key": "Max_Send_Attempts",
+      "Value": "3",
+      "Description": "Maximum SMTP attempts per reservation (plus at most one labelled recovery if budget remains)"
+    },
+    {
+      "Key": "Recovery_Policy",
+      "Value": "RETRY_ONCE",
+      "Description": "RETRY_ONCE retains assignment behavior; MANUAL_REVIEW holds uncertain deliveries"
+    },
+    {
+      "Key": "Manual_Review_Enabled",
+      "Value": "N",
+      "Description": "Owner must enable before approved Delivery_Review commands are processed"
+    },
+    {
+      "Key": "Max_Delivery_Attempts_Per_Run",
+      "Value": "6",
+      "Description": "Caps SMTP attempts including retries and reviewed attempts; highest stages first"
+    },
+    {
+      "Key": "Allowed_Recipient_Domains",
+      "Value": "",
+      "Description": "Optional comma-separated exact production email domains"
+    },
+    {
+      "Key": "Run_Time_Budget_Seconds",
+      "Value": "240",
+      "Description": "Soft per-run dispatch deadline; in-flight network calls may exceed it"
+    },
+    {
+      "Key": "Health_Heartbeat_Minutes",
+      "Value": "30",
+      "Description": "Dashboard marks stale after last run older than this threshold"
+    },
+    {
+      "Key": "Gemini_Model",
+      "Value": "gemini-2.5-flash",
+      "Description": "Gemini REST model name"
+    },
+    {
+      "Key": "Gemini_Timeout_Seconds",
+      "Value": "10",
+      "Description": "Maximum per-request connect/read timeout; constrained to 10"
+    }
+  ],
+  "tracker": [
+    {
+      "Cycle_ID": "PORTAL-A|2026-12-14",
+      "Task_ID": "PORTAL-A",
+      "Task_Name": "Portal Task A",
+      "Employee": "Employee B",
+      "Cycle_Due_Date": "2026-12-14",
+      "Due_Time": "16:30",
+      "Status": "Completed",
+      "Proof_Required": "TICKET",
+      "Days_Overdue": 0,
+      "Ticket_ID_or_Link": "OPS-501",
+      "Done": false,
+      "Remarks": "",
+      "Completed_By": "Employee B",
+      "Completed_At": "2026-12-14T10:00:00+05:30",
+      "Proof_Valid": "Y",
+      "Validation_Message": "",
+      "Employee_Reminder_Sent_At": "",
+      "Manager_Alert_Sent_At": "",
+      "Manager_Reminder_Sent_At": "",
+      "Leadership_Escalated_At": "",
+      "Manager_Acknowledged": false,
+      "Manager_Note": "",
+      "Acknowledged_By": "",
+      "Acknowledged_At": "",
+      "Cadence_Date": "2026-12-14",
+      "Days_Late": 0,
+      "Completion_Proof_Snapshot": "OPS-501",
+      "Completion_Delay_Hours": 0,
+      "On_Time": "Y"
+    },
+    {
+      "Cycle_ID": "PORTAL-A|2026-12-21",
+      "Task_ID": "PORTAL-A",
+      "Task_Name": "Portal Task A",
+      "Employee": "Employee B",
+      "Cycle_Due_Date": "2026-12-21",
+      "Due_Time": "16:30",
+      "Status": "Scheduled",
+      "Proof_Required": "TICKET",
+      "Days_Overdue": 0,
+      "Ticket_ID_or_Link": "",
+      "Done": false,
+      "Remarks": "",
+      "Completed_By": "",
+      "Completed_At": "",
+      "Proof_Valid": "",
+      "Validation_Message": "",
+      "Employee_Reminder_Sent_At": "",
+      "Manager_Alert_Sent_At": "",
+      "Manager_Reminder_Sent_At": "",
+      "Leadership_Escalated_At": "",
+      "Manager_Acknowledged": false,
+      "Manager_Note": "",
+      "Acknowledged_By": "",
+      "Acknowledged_At": "",
+      "Cadence_Date": "2026-12-21",
+      "Days_Late": "",
+      "Completion_Proof_Snapshot": "",
+      "Completion_Delay_Hours": "",
+      "On_Time": ""
+    }
+  ],
+  "alerts": [],
+  "runs": [
+    {
+      "Run_ID": "95e7bde7decc4712933467945e126e44",
+      "Started": "2026-12-15T12:37:00+05:30",
+      "Finished": "2026-12-15T12:37:00+05:30",
+      "Cycles_Created": 1,
+      "Completions_Processed": 0,
+      "Emails_Sent": 0,
+      "Errors": "",
+      "Events": "AGENT_TRACE=[{\"agent\":\"integrity\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"tasks\":1,\"warnings\":0,\"info\":0},\"duration_ms\":0.034},{\"agent\":\"recurrence\",\"phase\":\"before_proof\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"created\":1,\"skipped_period_groups\":0},\"duration_ms\":0.04},{\"agent\":\"acknowledgement\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"acknowledged\":0},\"duration_ms\":0.003},{\"agent\":\"completion\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"completed\":0,\"invalid_proofs\":0},\"duration_ms\":0.004},{\"agent\":\"recurrence\",\"phase\":\"after_proof\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"created\":0,\"skipped_period_groups\":0},\"duration_ms\":0.008},{\"agent\":\"pending_monitor\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"updated\":0,\"pending\":1,\"overdue\":0,\"scheduled\":0,\"escalated\":0},\"duration_ms\":0.013},{\"agent\":\"delivery_review\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"reviews_applied\":0},\"duration_ms\":0.001},{\"agent\":\"sla_planner\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"digests\":1,\"cycle_memberships\":1,\"employee_reminders\":1,\"manager_alerts\":0,\"manager_reminders\":0,\"leadership_escalations\":0,\"weekly_digests\":0},\"duration_ms\":0.03},{\"agent\":\"delivery\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"SKIPPED\",\"metrics\":{},\"reason\":\"EMAIL_DISABLED\",\"duration_ms\":0},{\"agent\":\"communication\",\"phase\":\"\",\"mode\":\"GEMINI_OR_TEMPLATE\",\"state\":\"SKIPPED\",\"metrics\":{},\"reason\":\"EMAIL_DISABLED\",\"duration_ms\":0},{\"agent\":\"reporting\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"scheduled\":0,\"pending\":1,\"overdue\":0,\"escalated\":0,\"completed\":0,\"manager_unacknowledged\":0,\"delivery_review_required\":0,\"delivery_failed\":0,\"delivery_waiting\":0},\"duration_ms\":0.009}] | Created PORTAL-A|2026-12-14",
+      "Skipped_Periods": "",
+      "Outcome": "OK",
+      "Duration_Ms": 1,
+      "Delivery_Attempts": 0,
+      "Deferred_Digests": 0,
+      "Reviews_Applied": 0,
+      "Review_Required": 0,
+      "AI_Generated": 0,
+      "Template_Generated": 0
+    },
+    {
+      "Run_ID": "2276246eba574668b2a6d4cee5ab1a02",
+      "Started": "2026-12-15T12:37:00+05:30",
+      "Finished": "2026-12-15T12:37:00+05:30",
+      "Cycles_Created": 1,
+      "Completions_Processed": 1,
+      "Emails_Sent": 0,
+      "Errors": "",
+      "Events": "AGENT_TRACE=[{\"agent\":\"integrity\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"tasks\":1,\"warnings\":0,\"info\":0},\"duration_ms\":0.038},{\"agent\":\"recurrence\",\"phase\":\"before_proof\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"created\":0,\"skipped_period_groups\":0},\"duration_ms\":0.008},{\"agent\":\"acknowledgement\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"acknowledged\":0},\"duration_ms\":0.003},{\"agent\":\"completion\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"completed\":1,\"invalid_proofs\":0},\"duration_ms\":0.022},{\"agent\":\"recurrence\",\"phase\":\"after_proof\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"created\":1,\"skipped_period_groups\":0},\"duration_ms\":0.031},{\"agent\":\"pending_monitor\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"updated\":0,\"pending\":0,\"overdue\":0,\"scheduled\":1,\"escalated\":0},\"duration_ms\":0.016},{\"agent\":\"delivery_review\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"reviews_applied\":0},\"duration_ms\":0.002},{\"agent\":\"sla_planner\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"digests\":0,\"cycle_memberships\":0,\"employee_reminders\":0,\"manager_alerts\":0,\"manager_reminders\":0,\"leadership_escalations\":0,\"weekly_digests\":0},\"duration_ms\":0.024},{\"agent\":\"delivery\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"SKIPPED\",\"metrics\":{},\"reason\":\"EMAIL_DISABLED\",\"duration_ms\":0},{\"agent\":\"communication\",\"phase\":\"\",\"mode\":\"GEMINI_OR_TEMPLATE\",\"state\":\"SKIPPED\",\"metrics\":{},\"reason\":\"EMAIL_DISABLED\",\"duration_ms\":0},{\"agent\":\"reporting\",\"phase\":\"\",\"mode\":\"RULES\",\"state\":\"OK\",\"metrics\":{\"scheduled\":1,\"pending\":0,\"overdue\":0,\"escalated\":0,\"completed\":1,\"manager_unacknowledged\":0,\"delivery_review_required\":0,\"delivery_failed\":0,\"delivery_waiting\":0},\"duration_ms\":0.008}] | Completed PORTAL-A|2026-12-14 | Created PORTAL-A|2026-12-21 | State change PORTAL-A|2026-12-14: Status | State change PORTAL-A|2026-12-14: Completed_By | State change PORTAL-A|2026-12-14: Completed_At | State change PORTAL-A|2026-12-14: Proof_Valid | State change PORTAL-A|2026-12-14: Days_Late | State change PORTAL-A|2026-12-14: Completion_Proof_Snapshot | State change PORTAL-A|2026-12-14: Completion_Delay_Hours | State change PORTAL-A|2026-12-14: On_Time",
+      "Skipped_Periods": "",
+      "Outcome": "OK",
+      "Duration_Ms": 1,
+      "Delivery_Attempts": 0,
+      "Deferred_Digests": 0,
+      "Reviews_Applied": 0,
+      "Review_Required": 0,
+      "AI_Generated": 0,
+      "Template_Generated": 0
+    }
+  ],
+  "outbox": [],
+  "crash": null
+}
